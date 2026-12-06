@@ -10,34 +10,51 @@ import {
 import hero from "@/assets/palace-hero.jpg";
 import foil from "@/assets/gold-foil.jpg";
 import chandelierImg from "@/assets/chandelier.png";
-import coupleImg from "@/assets/couple-yash-nisha.png";
 import floralImg from "@/assets/roses-corner.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Yash & Nisha · A Royal Wedding" },
+      { title: "Yash & Nisha · Wedding Invitation" },
       {
         name: "description",
         content:
-          "Yash Gajjar and Nisha Gajjar invite you to witness the beginning of their forever on 12 February 2027 at Hill View Resort, Bhuj-Kutch.",
+          "A beautiful story written by destiny… Join us on Friday, 12 February 2027 at 1:30 PM · Hill View Resort, Bhuj-Kutch.",
       },
-      { property: "og:title", content: "Yash & Nisha · A Royal Wedding" },
+      { property: "og:title", content: "Yash & Nisha · Wedding Invitation" },
       {
         property: "og:description",
-        content: "12 February 2027 · Hill View Resort, Bhuj-Kutch.",
+        content:
+          "A beautiful story written by destiny… Join us on Friday, 12 February 2027 at 1:30 PM · Hill View Resort, Bhuj-Kutch.",
       },
+      { property: "og:image", content: "https://yash-nisha.inviteby.top/og-image.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:type", content: "image/jpeg" },
+      {
+        property: "og:image:alt",
+        content:
+          "Yash & Nisha Wedding Invitation — 12 February 2027 at Hill View Resort, Bhuj-Kutch",
+      },
+      { property: "og:url", content: "https://yash-nisha.inviteby.top/" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Yash & Nisha · Wedding Invitation" },
+      {
+        name: "twitter:description",
+        content:
+          "A beautiful story written by destiny… Join us on Friday, 12 February 2027 at 1:30 PM · Hill View Resort, Bhuj-Kutch.",
+      },
+      { name: "twitter:image", content: "https://yash-nisha.inviteby.top/og-image.jpg" },
     ],
   }),
   component: Invite,
 });
 
-const WEDDING = new Date("2027-02-12T18:00:00+05:30").getTime();
+const WEDDING = new Date("2027-02-12T13:30:00+05:30").getTime();
 const MAPS = "https://share.google/HeWbB9H77prxkcU4M";
 const CAL =
-  "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Yash+%26+Nisha+Wedding&dates=20270212T123000Z/20270212T173000Z&details=A+beautiful+story+written+by+destiny.+Join+us+to+witness+the+beginning+of+our+forever.&location=Hill+View+Resort,+Bhuj-Kutch,+Gujarat";
+  "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Yash+%26+Nisha+Wedding&dates=20270212T080000Z/20270212T130000Z&details=A+beautiful+story+written+by+destiny.+Join+us+to+witness+the+beginning+of+our+forever.&location=Hill+View+Resort,+Bhuj-Kutch,+Gujarat";
 const YT_MUSIC_ID = "5SqigMeKGPg";
 
 /* ---------------- quiet ornament ---------------- */
@@ -122,10 +139,18 @@ function Frame({ children, className = "" }: { children: ReactNode; className?: 
   );
 }
 
-function Heading({ kicker, title }: { kicker: string; title: string }) {
+function Heading({
+  kicker,
+  title,
+  kickerClassName,
+}: {
+  kicker: string;
+  title: string;
+  kickerClassName?: string;
+}) {
   return (
     <>
-      <p data-reveal className="smallcaps text-gold/80">
+      <p data-reveal className={kickerClassName ?? "smallcaps text-gold/80"}>
         {kicker}
       </p>
       <h3
@@ -155,11 +180,10 @@ function Countdown() {
     ["Days", Math.floor(d / 864e5)],
     ["Hours", Math.floor(d / 36e5) % 24],
     ["Minutes", Math.floor(d / 6e4) % 60],
-    ["Seconds", Math.floor(d / 1e3) % 60],
   ] as const;
   return (
     <Frame className="glass px-2 py-8 sm:px-6">
-      <div className="grid grid-cols-4">
+      <div className="grid grid-cols-3">
         {parts.map(([l, v], i) => (
           <div
             key={l}
@@ -338,14 +362,14 @@ function ScratchHeart() {
         >
           <div className="absolute inset-0 vignette" />
           <div
-            className={`relative -mt-[6%] transition-all duration-[1400ms] ${done ? "translate-y-0 opacity-100" : "translate-y-2 opacity-90"}`}
+            className={`relative -mt-[4%] transition-all duration-[1400ms] ${done ? "translate-y-0 opacity-100" : "translate-y-2 opacity-90"}`}
           >
             <p className="smallcaps !text-[0.58rem] text-gold/80">Friday</p>
+            <p className="smallcaps mt-1.5 !text-[0.68rem] !tracking-[0.34em] text-gold/85">2027</p>
             <p className="mt-1 font-display text-7xl font-light leading-none foil-text sm:text-8xl">
               12
             </p>
             <p className="font-display text-2xl italic text-gold-soft">February</p>
-            <p className="smallcaps mt-2 !text-[0.6rem] text-gold/70">MMXXVII</p>
           </div>
         </div>
         <canvas
@@ -828,17 +852,8 @@ function Invite() {
             forever.
           </p>
         </div>
-        <div data-hero-couple data-parallax="-5" className="relative z-10 min-h-0 w-full flex-1">
-          <img
-            src={coupleImg}
-            alt="Yash and Nisha"
-            width={896}
-            height={1200}
-            className="absolute inset-0 h-full w-full object-contain object-bottom"
-            style={{ filter: "saturate(.9) drop-shadow(0 20px 40px rgba(0,0,0,.6))" }}
-          />
-        </div>
-        <div className="relative z-10 shrink-0 px-6 pb-12">
+        <div className="min-h-0 flex-1" aria-hidden />
+        <div className="relative z-10 shrink-0 px-14 pb-12 sm:px-6">
           <div data-hero-meta>
             <Rule />
           </div>
@@ -846,7 +861,7 @@ function Invite() {
             data-hero-meta
             className="mt-5 font-display text-2xl font-light tracking-[0.4em] text-gold-soft sm:text-4xl"
           >
-            12 · II · 2027
+            12 · 02 · 2027
           </p>
           <p data-hero-meta className="smallcaps mt-3 text-gold/70">
             Hill View Resort · Bhuj-Kutch
@@ -858,30 +873,32 @@ function Invite() {
       <section className="grain relative overflow-hidden px-6 py-28 text-center">
         <div className="absolute inset-0 vignette" />
         <div className="relative mx-auto max-w-5xl">
-          <Heading kicker="The Couple" title="Two souls, one beautiful journey" />
+          <Heading
+            kicker="॥ श्री गणेशाय नमः ॥"
+            kickerClassName="font-display text-sm tracking-[0.14em] text-gold/85 sm:text-base"
+            title="With the divine blessings of Lord Ganesha"
+          />
           <p
             data-reveal
             className="mx-auto mt-6 max-w-md font-display text-lg italic text-gold-soft/75"
           >
-            Together forever — come be a part of our forever as two hearts begin a lifetime of love
-            and grace.
+            Two souls, one beautiful journey — together forever, come be a part of our beautiful
+            beginning.
           </p>
           <div className="mt-16 grid items-center gap-10 md:grid-cols-[1fr_auto_1fr]">
             {[
               {
                 r: "The Groom",
                 n: "Yash Gajjar",
-                bapu: "Pankaj Gajjar",
-                maai: "Hetal Gajjar",
-                b: "With the blessings of his beloved Bapu & Maai, stepping into a lifetime of togetherness.",
+                p: "Son of Mr. Pankaj Gajjar & Mrs. Hetal Gajjar",
+                b: "With the love and blessings of his parents, he embarks on a beautiful journey of love, commitment, and forever.",
               },
               null,
               {
                 r: "The Bride",
                 n: "Nisha Gajjar",
-                bapu: "Ishwar Gajjar",
-                maai: "Sudha Gajjar",
-                b: "With the blessings of her beloved Bapu & Maai, ready to begin a beautiful journey forever.",
+                p: "Daughter of Mr. Ishwar Gajjar & Mrs. Sudha Gajjar",
+                b: "With the love and blessings of her parents, she embarks on a beautiful journey of love, commitment, and forever.",
               },
             ].map((c, i) =>
               c ? (
@@ -891,20 +908,7 @@ function Invite() {
                       {i === 0 ? "I" : "II"} — {c.r}
                     </p>
                     <h4 className="mt-5 font-display text-4xl font-light text-gold-soft">{c.n}</h4>
-                    <div className="mt-3 space-y-1 font-display text-base italic text-gold/75">
-                      <p>
-                        <span className="smallcaps mr-2 !text-[0.58rem] !tracking-[0.28em] not-italic text-gold/65">
-                          Bapu
-                        </span>
-                        {c.bapu}
-                      </p>
-                      <p>
-                        <span className="smallcaps mr-2 !text-[0.58rem] !tracking-[0.28em] not-italic text-gold/65">
-                          Maai
-                        </span>
-                        {c.maai}
-                      </p>
-                    </div>
+                    <p className="mt-2 font-display text-base italic text-gold/75">{c.p}</p>
                     <span className="mt-6 block h-[0.5px] w-10 bg-gold/60" />
                     <p className="mt-6 text-sm leading-relaxed text-gold-soft/75">{c.b}</p>
                   </Frame>
@@ -976,7 +980,7 @@ function Invite() {
               {
                 n: "I",
                 t: "The Wedding",
-                d: "Friday, 12 February 2027",
+                d: "Friday, 12 February 2027 · 1:30 PM",
                 s: "A beautiful story written by destiny — we invite you to witness the beginning of our forever.",
               },
               {

@@ -78,18 +78,37 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Yash & Nisha" },
+      { title: "Yash & Nisha · Wedding Invitation" },
       {
         name: "description",
         content:
-          "Yash & Nisha · Wedding Invitation · 12 February 2027 · Hill View Resort, Bhuj-Kutch",
+          "A beautiful story written by destiny… Join us on Friday, 12 February 2027 at 1:30 PM · Hill View Resort, Bhuj-Kutch.",
       },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Yash & Nisha" },
-      { property: "og:description", content: "12 February 2027 · Hill View Resort, Bhuj-Kutch" },
+      { property: "og:title", content: "Yash & Nisha · Wedding Invitation" },
+      {
+        property: "og:description",
+        content:
+          "A beautiful story written by destiny… Join us on Friday, 12 February 2027 at 1:30 PM · Hill View Resort, Bhuj-Kutch.",
+      },
+      { property: "og:image", content: "https://yash-nisha.inviteby.top/og-image.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:type", content: "image/jpeg" },
+      {
+        property: "og:image:alt",
+        content:
+          "Yash & Nisha Wedding Invitation — 12 February 2027 at Hill View Resort, Bhuj-Kutch",
+      },
+      { property: "og:url", content: "https://yash-nisha.inviteby.top/" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "Yash & Nisha · Wedding Invitation" },
+      {
+        name: "twitter:description",
+        content:
+          "A beautiful story written by destiny… Join us on Friday, 12 February 2027 at 1:30 PM · Hill View Resort, Bhuj-Kutch.",
+      },
+      { name: "twitter:image", content: "https://yash-nisha.inviteby.top/og-image.jpg" },
     ],
     links: [
       {
